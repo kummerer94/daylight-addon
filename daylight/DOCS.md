@@ -177,6 +177,7 @@ HA's token list after a prolonged outage.
 | `direct_origin`        | empty           | Daylight HTTPS origin for the optional iPhone app               |
 | `home_assistant_url`   | empty           | HA HTTP or HTTPS origin the phone reaches for sign-in           |
 | `github_client_id`     | empty           | Public GitHub App client ID                                     |
+| `browserless_token` | empty | Optional Browserless key for public web research in private chats and scheduled tasks. Save and restart Daylight. |
 | `github_client_secret` | empty           | Private password option for App refresh and revocation          |
 | `obsidian_owner_profile` | empty         | Single profile allowed to search an Obsidian Sync vault (`local` for the original profile) |
 
@@ -216,7 +217,7 @@ into `share/daylight-import`, then restart the app; `/data` must have no databas
   database, including the ChatGPT and Fastmail sign-ins and any MCP access tokens. Protect backup
   files like passwords. Use backup encryption.
 - `/data/diagnostics` holds private heap snapshots for memory-crash diagnosis. They can contain
-  personal data and credentials, and use about 250–300 MB each. Home Assistant backups include
+  personal data and credentials, and can use several hundred MB each. Home Assistant backups include
   them; portable `.daylight` downloads exclude them. They are never served by Daylight. You can
   delete this folder locally, preferably with the app stopped; it is recreated at startup. The
   launcher keeps only the newest snapshot before each start, and Node may write one more.
