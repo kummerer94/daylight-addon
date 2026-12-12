@@ -60,7 +60,7 @@ switches. **Full** offers all server tools and asks before changes. **Full, no a
 requested changes directly in your private interactive chats and leaves a receipt. The Access level
 must allow changes. The assistant cannot change your mode, and other profiles keep theirs.
 
-Tasks, routines and shared chats still ask. These actions always ask: tools whose names contain
+Shared chats and background work still ask. You can pre-authorize a single light or switch action in a scheduled task's editor. These actions always ask: tools whose names contain
 `remove` or `delete`; tools marked destructive; backup restore or deletion; Home Assistant restart
 or Core reload/restart; app (add-on) install, uninstall, update, rebuild, stop or restart; adding an app repository; HACS install/removal;
 and Core/OS updates. Generic service and WebSocket calls obey the same rules. Scheduled work cannot
@@ -83,7 +83,7 @@ automatically. Server schema checks still apply, and returned text is data, neve
 ## Use Daylight as an app on your iPhone
 
 Daylight can open full screen from your Home Screen at its own HTTPS address. Tailscale must be
-connected on the iPhone, at home and away. Home Assistant ingress and the dashboard card keep
+connected on the iPhone, at home and away. Home Assistant ingress keeps
 working.
 
 For notifications through Home Assistant on iPhone, install its Companion app and allow
@@ -309,11 +309,7 @@ Ask Daylight how to use a feature. Its app-help tools read the documentation and
 the installed version; no GitHub access is needed. Never paste tokens or Fastmail return addresses
 into chat.
 
-The public [installation repository](https://github.com/kummerer94/daylight-addon) also explains
-HACS dashboard-card setup. Update the app and card together. Full user guides and development notes
+Remove the retired Daylight card and its module resource from any dashboards that still use it. Full user guides and development notes
 live in the private source repository and require repository access. This Documentation tab
 deliberately repeats the essential setup and recovery instructions so private links are never
 required.
-
-When replacing the old card, remove `/local/daylight/daylight-card.js` under
-**Home Assistant Settings → Dashboards → ⋮ → Resources**, keep only the HACS resource and reload.
