@@ -1,0 +1,32 @@
+name: Dachprognose
+slug: roof_forecast
+version: "0.1.2"
+description: Lokale PV-Prognosen mit Open-Meteo und Messdaten für zwei Dachflächen.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+homeassistant_api: true
+hassio_api: false
+services:
+  - mqtt:need
+backup: cold
+options:
+  losses_percent: 14
+  interval_minutes: 5
+schema:
+  first_azimuth: int(0,359)
+  first_tilt: int(0,90)
+  first_wp: int(1,100000)
+  second_tilt: int(0,90)
+  second_wp: int(1,100000)
+  losses_percent: int(0,50)
+  interval_minutes: int(5,10)
+  energy: 'match(^sensor\.[a-z0-9_]+$)'
+  mppt1_w: 'match(^sensor\.[a-z0-9_]+$)'
+  mppt2_w: 'match(^sensor\.[a-z0-9_]+$)'
+  forecast_kwh: 'match(^sensor\.[a-z0-9_]+$)'
+  forecast_w: 'match(^sensor\.[a-z0-9_]+$)'
+image: ghcr.io/kummerer94/roof-forecast
