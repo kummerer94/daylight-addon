@@ -163,7 +163,10 @@ flow needs further work; do not rely on a Safari login being copied into the ins
 
 HA supplies identity only. Daylight revokes its temporary HA token immediately and stores a separate
 random session. Revoking HA access or disabling a HA user does not automatically end existing
-Daylight sessions. Revoke them in Daylight too. Backups contain the session hashes; restoring an
+Daylight sessions. Revoke them in Daylight too. Signing out or revoking a device stops its browser
+notifications. After signing in again, and once after updating from a version before 0.64.1, choose
+**Settings → You → Browser notifications → Enable notifications** on the devices you want.
+Backups contain the session hashes; restoring an
 older backup can restore an earlier device sign-in until it expires. If HA is unavailable during
 sign-in, retry when it is back. A failed token-revocation response grants no Daylight session; check
 HA's token list after a prolonged outage.
