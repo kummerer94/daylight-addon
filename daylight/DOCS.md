@@ -271,7 +271,11 @@ sync. Changes from Apple can take several minutes. Per-item badges and Settings 
 
 ## Optional personal OneDrive search and reading
 
-In [Microsoft Entra](https://entra.microsoft.com/), register an app for personal accounts only.
+Check **Settings → Connections → OneDrive**. If an application ID is already present and you
+trust that app, you can connect right away.
+
+To supply your own ID, register an app for personal accounts only in
+[Microsoft Entra](https://entra.microsoft.com/).
 Your private account holds the files. Registration needs an Entra directory. If you have none,
 [Microsoft’s guidance](https://learn.microsoft.com/en-us/graph/auth-register-app-v2) points to
 an Azure free account. Check the verification and trial terms before signing up. Use the
@@ -279,9 +283,11 @@ Default Directory and enable public client flows in Authentication.
 Leave the redirect URI empty and create no secret. Under API permissions remove any default
 `User.Read` and select only Microsoft Graph delegated `Files.Read` and `offline_access`.
 
-In **Settings → Connections → OneDrive**, enter the public Application (client) ID of your own app.
-Choose **Connect OneDrive**, enter the displayed code at [Microsoft](https://microsoft.com/devicelogin)
-and confirm the correct account and app. Return to the card to finish. Each profile signs in separately.
+Check or enter the public Application (client) ID on the OneDrive card. Choose **Connect OneDrive**
+or **Replace ID and connect** if you changed the suggestion. Choose **Open Microsoft sign-in**
+and enter the code on the page shown for this attempt. Confirm the correct account and app,
+then return to the card. Each profile signs in separately and remembers its ID even after
+cancelling or disconnecting.
 
 Ask in private chat to find files or list a folder. Microsoft may match indexed content. Ask
 to read a specific text, Markdown, CSV, PDF, DOCX or XLSX file up to 5 MiB. File details and
