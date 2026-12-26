@@ -32,7 +32,7 @@ after checking the restored data.
    or its first word, is the name of exactly one free profile, Daylight opens that profile directly.
    Otherwise Daylight asks "Which Daylight profile is yours?". Choose your profile, or add a new
    one. You choose only once.
-2. If you restored a PC backup, you are done. The ChatGPT and Fastmail sign-ins and the Home
+2. If you restored a PC backup, reconnect OneDrive if you use it. ChatGPT, Fastmail and the Home
    Assistant MCP connection move with the backup. Daylight connects to the MCP address by itself
    (see below).
 3. Without a backup, connect the services in **Settings**:
@@ -203,10 +203,11 @@ Use **Settings → Household → Backup** to move the data with one file.
 5. Reload Daylight and choose your restored profile if asked. Home Assistant users may need to link
    their profiles again. Check scheduled tasks and open approvals.
 
-The backup contains all data, settings and Daylight's own sign-ins: ChatGPT, Fastmail and the MCP
-connection. You do not need to sign in again. Exception: if the PC used the Codex CLI login or a
-desktop Fastmail connection, these are not in the backup. Sign in in Daylight on the PC before the
-download, or sign in again in the app.
+Portable backups contain every profile's chat history, including OneDrive excerpts, and Daylight's
+ChatGPT, Fastmail, GitHub App and MCP credentials. Anyone with access to Daylight can download
+the household file and read private chats. New portable exports omit every profile's OneDrive
+sign-in. Reconnect OneDrive after restoring one. Existing backups stay unchanged. Desktop
+Fastmail connections and the Codex CLI login also require signing in again in Daylight.
 
 **The file is not encrypted. Protect it like a password.** Daylight checks the file before it
 changes anything, and keeps the old data in `/data/backups/<timestamp>-before-restore/`.
@@ -217,7 +218,7 @@ into `share/daylight-import`, then restart the app; `/data` must have no databas
 ### Home Assistant backups
 
 - Home Assistant backups include the app and its `/data` folder. That is the whole Daylight
-  database, including the ChatGPT and Fastmail sign-ins and any MCP access tokens. Protect backup
+  database, including ChatGPT, Fastmail, OneDrive, GitHub App and MCP credentials. Protect backup
   files like passwords. Use backup encryption.
 - `/data/diagnostics` holds private heap snapshots for memory-crash diagnosis. They can contain
   personal data and credentials, and can use several hundred MB each. Home Assistant backups include
@@ -267,6 +268,27 @@ sync. Changes from Apple can take several minutes. Per-item badges and Settings 
   Assistant OS.
 - Fastmail sign-in needs a browser with an address bar. If the Companion app hides it, open Home
   Assistant in a browser to connect Fastmail.
+
+## Optional personal OneDrive search and reading
+
+In [Microsoft Entra](https://entra.microsoft.com/), register an app for personal accounts only.
+Your private account holds the files. Registration needs an Entra directory. If you have none,
+[Microsoft’s guidance](https://learn.microsoft.com/en-us/graph/auth-register-app-v2) points to
+an Azure free account. Check the verification and trial terms before signing up. Use the
+Default Directory and enable public client flows in Authentication.
+Leave the redirect URI empty and create no secret. Under API permissions remove any default
+`User.Read` and select only Microsoft Graph delegated `Files.Read` and `offline_access`.
+
+In **Settings → Connections → OneDrive**, enter the public Application (client) ID of your own app.
+Choose **Connect OneDrive**, enter the displayed code at [Microsoft](https://microsoft.com/devicelogin)
+and confirm the correct account and app. Return to the card to finish. Each profile signs in separately.
+
+Ask in private chat to find files or list a folder. Microsoft may match indexed content. Ask
+to read a specific text, Markdown, CSV, PDF, DOCX or XLSX file up to 5 MiB. File details and
+requested text go to the model and can remain in history. Chats and forks containing results
+stay private. Sharing and forwarding are blocked. Tasks have no access.
+**Disconnect OneDrive** removes this profile’s login. To withdraw consent too, remove the app
+in [Microsoft account permissions](https://account.live.com/consent/Manage).
 
 ## Optional GitHub connection
 
