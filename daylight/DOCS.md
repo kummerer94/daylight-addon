@@ -210,9 +210,10 @@ Use **Settings → Household → Backup** to move the data with one file.
    their profiles again. Check scheduled tasks and open approvals.
 
 Portable backups contain every profile's chat history, including OneDrive excerpts, and Daylight's
-ChatGPT, Fastmail, GitHub App and MCP credentials. Anyone with access to Daylight can download
-the household file and read private chats. New portable exports omit every profile's OneDrive
-sign-in. Reconnect OneDrive after restoring one. Existing backups stay unchanged. Desktop
+ChatGPT, Fastmail, GitHub App and MCP credentials. Anyone with the file can read private chats.
+For shared houses, see the access rules under [Home Assistant backups](#home-assistant-backups).
+New portable exports omit every profile's OneDrive sign-in. Reconnect OneDrive after restoring
+one. Existing backups stay unchanged. Desktop
 Fastmail connections and the Codex CLI login also require signing in again in Daylight.
 
 **The file is not encrypted. Protect it like a password.** Daylight checks the file before it
@@ -237,9 +238,15 @@ into `share/daylight-import`, then restart the app; `/data` must have no databas
   restore.
 - **Settings → Household → Backup** also downloads and restores portable `.daylight` files, up to
   200 MB. Chat files count towards this limit. These files are unencrypted and contain household
-  logins. Anyone with access to Daylight can use this card; profiles are not passwords. Home
-  Assistant protects access with its own login.
-- A restore preview expires after 15 minutes. Cancel removes the uploaded copy. Old safety copies
+  logins. On a PC or in an app that has never started with a household access file, every profile
+  can use this card. Local profiles have no passwords. Home Assistant protects the app with its own
+  login.
+- After the app has started with a household access file, only its source profile can use portable
+  backups. If that file is missing or invalid, or the source's Home Assistant link changed, they are
+  locked for everyone. Renew the file and restart to unlock them. A new installation without the file
+  restores a backup as usual.
+- A restore preview expires after 15 minutes. Only the profile that uploaded it can confirm or
+  cancel it. Cancel removes the uploaded copy. Old safety copies
   stay in the data folder and are excluded from portable downloads. They use disk space and contain
   secrets too. Keep enough free space for the upload, unpacked data and safety copy. Remove old
   copies only after checking the restored data, with Daylight stopped.
