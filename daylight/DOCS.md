@@ -52,9 +52,11 @@ open; this is expected. Copy its full address from the address bar. It starts wi
 select **Connect** within 10 minutes. Paste it only there, never into chat or a bug report. Daylight
 renews the sign-in by itself.
 
-To try the optional personal layout, choose **Settings → This device → Daylight v2**.
-Choose **Klassisch** to return to the default layout. This choice applies to your profile
-in this browser. Room access and device permissions stay unchanged.
+Choose **Settings → This device → Daylight v2** to switch between v2 and **Klassisch**.
+Enrolled household profiles start in v2. Daylight remembers the choice for this profile in this
+browser. Switching layouts does not change permissions. A tablet with its own sign-in can use v2
+when **Shared screen** is off. Anyone with access to the unlocked tablet can then use that
+profile's house controls and open any cameras available to it.
 
 ## Home Assistant action modes
 
