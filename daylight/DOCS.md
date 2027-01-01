@@ -201,23 +201,38 @@ private chat. The app only downloads vault changes. Backups exclude the sync log
 
 Use **Settings → Household → Backup** to move the data with one file.
 
-1. On the PC, open **Settings → Household → Backup → Download backup**. Save the `.daylight` file.
+1. On the PC, open **Settings → Household → Backup → Download backup**. Choose a password with at
+   least 15 characters, repeat it and select **Prepare encrypted backup**. Select **Save file**,
+   then **Check saved file** and choose the file you saved. Keep the password apart from it.
 2. Stop the PC server. Keep it stopped so the two installations do not diverge.
 3. Install and open Daylight in Home Assistant. Choose a temporary profile if asked, then open
-   **Settings → Household → Backup → Restore from backup** and select the file.
+   **Settings → Household → Backup → Restore from backup** and select the file. Enter its password
+   and select **Open backup**. Files from older versions have no password.
 4. Check the backup date and the counts. Type **RESTORE**, then select **Replace data and restart**.
 5. Reload Daylight and choose your restored profile if asked. Home Assistant users may need to link
    their profiles again. Check scheduled tasks and open approvals.
 
 Portable backups contain every profile's chat history, including OneDrive excerpts, and Daylight's
-ChatGPT, Fastmail, GitHub App and MCP credentials. Anyone with the file can read private chats.
+ChatGPT, Fastmail, GitHub App and MCP credentials. Anyone with the file and its password can read private chats.
 For shared houses, see the access rules under [Home Assistant backups](#home-assistant-backups).
 New portable exports omit every profile's OneDrive sign-in. Reconnect OneDrive after restoring
 one. Existing backups stay unchanged. Desktop
 Fastmail connections and the Codex CLI login also require signing in again in Daylight.
 
-**The file is not encrypted. Protect it like a password.** Daylight checks the file before it
-changes anything, and keeps the old data in `/data/backups/<timestamp>-before-restore/`.
+In the Home Assistant app on iPhone or iPad, choose Share and then “Save to Files” in the download
+window. Closing that window deletes the file.
+Only **Backup saved and checked** confirms that the file is complete. The check runs on your device
+and restores nothing. A prepared file expires after 15 minutes.
+
+**New files are encrypted with your password. A lost password cannot be replaced:** Daylight does
+not save it, and nobody can restore the file without it. Keep it in a password manager, apart from
+the file. After five wrong passwords, choose the file again.
+
+Files from older versions are not encrypted. You can still restore them. Anyone who has one can read
+its chats and logins, so download a new backup afterwards and delete the old file.
+
+Daylight checks the whole file before it changes anything, and keeps the old data in
+`/data/backups/<timestamp>-before-restore/`.
 
 For the shared-folder fallback, stop PC Daylight, copy `.local/assistant.sqlite*` and `.local/pi/`
 into `share/daylight-import`, then restart the app; `/data` must have no database yet.
@@ -237,19 +252,19 @@ into `share/daylight-import`, then restart the app; `/data` must have no databas
 - Restoring a backup restores pending work too. Check scheduled tasks and open approvals after a
   restore.
 - **Settings → Household → Backup** also downloads and restores portable `.daylight` files, up to
-  200 MB. Chat files count towards this limit. These files are unencrypted and contain household
-  logins. On a PC or in an app that has never started with a household access file, every profile
-  can use this card. Local profiles have no passwords. Home Assistant protects the app with its own
-  login.
+  200 MB. Chat files count towards this limit. New files are encrypted with your password and
+  contain household logins. On a PC or in an app that has never started with a household access
+  file, every profile can use this card. Local profiles have no passwords. Home Assistant protects
+  the app with its own login.
 - After the app has started with a household access file, only its source profile can use portable
   backups. If that file is missing or invalid, or the source's Home Assistant link changed, they are
   locked for everyone. Renew the file and restart to unlock them. A new installation without the file
   restores a backup as usual.
-- A restore preview expires after 15 minutes. Only the profile that uploaded it can confirm or
-  cancel it. Cancel removes the uploaded copy. Old safety copies
-  stay in the data folder and are excluded from portable downloads. They use disk space and contain
-  secrets too. Keep enough free space for the upload, unpacked data and safety copy. Remove old
-  copies only after checking the restored data, with Daylight stopped.
+- An upload that waits for its password expires after 15 minutes, and so does a restore preview.
+  Only the profile that uploaded it can confirm or cancel it. Cancel removes the uploaded copy. Old
+  safety copies stay in the data folder and are excluded from portable downloads. They use disk
+  space and contain secrets too. Keep enough free space for the upload, unpacked data and safety
+  copy. Remove old copies only after checking the restored data, with Daylight stopped.
 - If shutdown cannot finish within 10 seconds, Daylight exits without replacing the data. Restart it
   before trying again. If file replacement is interrupted, the next startup uses the safety copy to
   roll back the incomplete restore.
