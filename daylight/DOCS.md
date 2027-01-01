@@ -234,8 +234,19 @@ its chats and logins, so download a new backup afterwards and delete the old fil
 Daylight checks the whole file before it changes anything, and keeps the old data in
 `/data/backups/<timestamp>-before-restore/`.
 
-For the shared-folder fallback, stop PC Daylight, copy `.local/assistant.sqlite*` and `.local/pi/`
-into `share/daylight-import`, then restart the app; `/data` must have no database yet.
+For the shared-folder fallback, stop PC Daylight, copy `.local/assistant.sqlite*`,
+`.local/finance.sqlite*` if they exist, and `.local/pi/` into `share/daylight-import`, then restart
+the app. `/data` must hold no database file yet, neither `assistant.sqlite*` nor `finance.sqlite*`.
+Without the finance files you move without your finance data. They hold it readable, not sealed.
+If `/data` has no `assistant.sqlite` but still holds another database file or a `pi` folder, the
+app stops, names them in its log and copies nothing. A start that was interrupted is finished by the
+next one, unless a file of the import is missing or the import folder was changed since: then the
+app stops, removes nothing and names the file. Daylight deletes from the import folder only the
+files it took unchanged.
+
+Finance data is sealed once more inside portable files. Only the person it belongs to can open it
+after a restore, with their own recovery key. Daylight does not store that key and cannot replace it.
+Home Assistant backups and the safety copy contain finance data without this seal.
 
 ### Home Assistant backups
 
