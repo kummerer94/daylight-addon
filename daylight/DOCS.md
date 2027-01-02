@@ -54,7 +54,8 @@ renews the sign-in by itself.
 
 Choose **Settings → This device → Daylight v2** to switch between v2 and **Klassisch**.
 Enrolled household profiles start in v2. Daylight remembers the choice for this profile in this
-browser. Switching layouts does not change permissions. A tablet with its own sign-in can use v2
+browser. Switching layouts does not change permissions. With v2 on, **Haus im Planer → Ausblenden**
+in the same place leaves the house out of the start page. **Haus** stays in the navigation. A tablet with its own sign-in can use v2
 when **Shared screen** is off. Anyone with access to the unlocked tablet can then use that
 profile's house controls and open any cameras available to it.
 
@@ -148,11 +149,11 @@ notifications in the iPhone's settings.
    use; this lifetime renews at most once an hour. At most 20 devices are retained for each HA
    account.
 8. For browser push on **iOS 16.4 or later**, open the installed app's
-   **Settings → You → Browser notifications → Enable notifications**. Accept the iPhone prompt.
+   **Settings → Notifications → Browser notifications → Enable notifications**. Accept the iPhone prompt.
    This is offered only in a secure browser context with push support. For browser push to deliver
    normally, untick your Companion devices; selected HA Companion devices still take priority. For
    Companion notifications, choose your devices in
-   **Settings → You → Send to my phone through Home Assistant** and select
+   **Settings → Notifications → Send to my phone through Home Assistant** and select
    **Send test notification**.
 
 Port 8100 is also mapped on the LAN. Its plain HTTP address is not a login address: Daylight accepts
@@ -171,7 +172,7 @@ HA supplies identity only. Daylight revokes its temporary HA token immediately a
 random session. Revoking HA access or disabling a HA user does not automatically end existing
 Daylight sessions. Revoke them in Daylight too. Signing out or revoking a device stops its browser
 notifications. After signing in again, and once after updating from a version before 0.64.1, choose
-**Settings → You → Browser notifications → Enable notifications** on the devices you want.
+**Settings → Notifications → Browser notifications → Enable notifications** on the devices you want.
 Backups contain the session hashes; restoring an
 older backup can restore an earlier device sign-in until it expires. If HA is unavailable during
 sign-in, retry when it is back. A failed token-revocation response grants no Daylight session; check
